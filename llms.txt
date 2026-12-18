@@ -1,0 +1,23 @@
+# Zachary Tschirhart, PE
+
+> Technology executive and licensed Professional Engineer in Austin, Texas. Vice President of Technology at Sustainment, an AI sourcing and procurement platform for U.S. manufacturers and the defense industrial base. Previously led the HPE Cray compiler team for Frontier, the first exascale supercomputer, and built spacecraft flight software at Southwest Research Institute, iris-recognition products at EyeLock, and exascale research at AMD.
+
+Degrees: M.S. in Computational Science, Engineering, and Mathematics, and B.S. degrees in aerospace engineering, computer science, and mathematics, all from The University of Texas at Austin. Private pilot with an instrument rating.
+
+## Pages
+
+- [About](https://tschirh.art/): Current work, career summary, credentials, and contact
+- [CV](https://tschirh.art/cv/): Full experience, education, licenses, honors, talks, and service
+- [Publications and talks](https://tschirh.art/publications/): Peer-reviewed papers, technical reports, talks, and press
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/zachtschirhart)
+- [GitHub](https://github.com/ztschir)
+- [Google Scholar](https://scholar.google.com/citations?user=xSH5raQAAAAJ&hl=en)
+- [ResearchGate](https://www.researchgate.net/profile/Zachary_Tschirhart)
+
+## Contact
+
+- Email: zach@tschirh.art
+- Phone: 512-922-3379

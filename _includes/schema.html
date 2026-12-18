@@ -1,0 +1,118 @@
+{%- comment -%}
+  Structured data for search engines (schema.org JSON-LD). The person and the
+  site are described on every page. The home page adds ProfilePage, other pages
+  add breadcrumbs, and publication pages describe the paper or report.
+{%- endcomment -%}
+{%- assign p = site.data.profile -%}
+{%- assign person_id = site.url | append: "/#person" -%}
+{%- assign site_id = site.url | append: "/#website" -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ site_id | jsonify }},
+      "url": {{ "/" | absolute_url | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "inLanguage": "en-US",
+      "publisher": { "@id": {{ person_id | jsonify }} }
+    },
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ p.name | jsonify }},
+      "givenName": {{ p.given_name | jsonify }},
+      "familyName": {{ p.family_name | jsonify }},
+      "alternateName": {{ p.alternate_names | jsonify }},
+      "honorificSuffix": {{ p.suffix | jsonify }},
+      "jobTitle": {{ p.job_title | jsonify }},
+      "worksFor": { "@type": "Organization", "name": {{ p.employer.name | jsonify }}, "url": {{ p.employer.url | jsonify }} },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ p.alumni_of.name | jsonify }}, "url": {{ p.alumni_of.url | jsonify }}, "sameAs": {{ p.alumni_of.same_as | jsonify }} },
+      "hasCredential": [
+        {%- for c in p.credentials %}
+        { "@type": "EducationalOccupationalCredential", "name": {{ c.name | jsonify }}, "credentialCategory": {{ c.category | jsonify }},{% if c.identifier %} "identifier": {{ c.identifier | jsonify }},{% endif %} "recognizedBy": { "@type": {{ c.issuer_type | jsonify }}, "name": {{ c.issuer | jsonify }} } }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ],
+      "award": {{ p.awards | jsonify }},
+      "knowsAbout": {{ p.knows_about | jsonify }},
+      "address": { "@type": "PostalAddress", "addressLocality": {{ p.city | jsonify }}, "addressRegion": {{ p.region | jsonify }}, "addressCountry": {{ p.country | jsonify }} },
+      "email": {{ p.email | prepend: "mailto:" | jsonify }},
+      "telephone": {{ p.phone_e164 | jsonify }},
+      "url": {{ "/" | absolute_url | jsonify }},
+      "image": {{ p.image | absolute_url | jsonify }},
+      "sameAs": [
+        {%- for l in p.links %}
+        {{ l.url | jsonify }}{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }
+    {%- if page.url == "/" %},
+    {
+      "@type": "ProfilePage",
+      "@id": {{ "/#profilepage" | absolute_url | jsonify }},
+      "url": {{ "/" | absolute_url | jsonify }},
+      "name": {{ page.seo_title | default: site.title | jsonify }},
+      "inLanguage": "en-US",
+      "isPartOf": { "@id": {{ site_id | jsonify }} },
+      "about": { "@id": {{ person_id | jsonify }} },
+      "mainEntity": { "@id": {{ person_id | jsonify }} },
+      "dateModified": {{ site.time | date: "%Y-%m-%d" | jsonify }}
+    }
+    {%- else %},
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ "/" | absolute_url | jsonify }} }
+        {%- if page.collection == "publications" %},
+        { "@type": "ListItem", "position": 2, "name": "Publications", "item": {{ "/publications/" | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+        {%- else %},
+        { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+        {%- endif %}
+      ]
+    }
+    {%- endif %}
+    {%- if page.collection == "publications" %},
+    {
+      "@type": {% if page.type == "paper" %}"ScholarlyArticle"{% else %}"Report"{% endif %},
+      "@id": {{ page.url | absolute_url | append: "#work" | jsonify }},
+      "headline": {{ page.title | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "datePublished": {{ page.date | date: "%Y-%m-%d" | jsonify }},
+      "inLanguage": "en",
+      "description": {{ page.description | strip | jsonify }},
+      {%- if page.abstract %}
+      "abstract": {{ page.abstract | join: " " | jsonify }},
+      {%- endif %}
+      {%- if page.publisher %}
+      "publisher": { "@type": "Organization", "name": {{ page.publisher | jsonify }} },
+      {%- endif %}
+      {%- if page.doi %}
+      "identifier": { "@type": "PropertyValue", "propertyID": "DOI", "value": {{ page.doi | jsonify }} },
+      "sameAs": {{ page.doi | prepend: "https://doi.org/" | jsonify }},
+      {%- endif %}
+      {%- if page.award %}
+      "award": {{ page.award | jsonify }},
+      {%- endif %}
+      {%- if page.citation_authors %}
+      "author": [
+        {%- for a in page.citation_authors %}
+        {%- assign parts = a | split: ", " %}
+        {%- if a contains "Tschirhart" %}
+        { "@type": "Person", "@id": {{ person_id | jsonify }}, "name": {{ p.name | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {%- else %}
+        { "@type": "Person", "name": {{ parts[1] | append: " " | append: parts[0] | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {%- endif %}
+        {%- endfor %}
+      ],
+      {%- else %}
+      "contributor": { "@id": {{ person_id | jsonify }} },
+      {%- endif %}
+      "mainEntityOfPage": {{ page.url | absolute_url | jsonify }}
+    }
+    {%- endif %}
+  ]
+}
+</script>

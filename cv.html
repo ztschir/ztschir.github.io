@@ -1,0 +1,174 @@
+---
+layout: default
+title: CV
+permalink: /cv/
+description: >-
+  CV for Zachary Tschirhart, PE: technology leadership at Sustainment and HPE,
+  flight software at Southwest Research Institute, R&D at EyeLock and AMD, and
+  three UT Austin degrees.
+last_modified_at: 2026-12-17
+redirect_from:
+  - /resume
+  - /resume/
+---
+{%- assign p = site.data.profile -%}
+{%- assign cv = site.data.cv -%}
+<header class="tb">
+  <div class="tb-main">
+    <h1 class="tb-title">Curriculum vitae</h1>
+    <p class="tb-sub">Technology executive and licensed Professional Engineer with more than 15 years in supercomputing, spaceflight software, biometrics, and AI, eight of them leading teams.</p>
+  </div>
+  <dl class="tb-fields">
+    <div><dt>Name</dt><dd>Zachary S. Tschirhart, PE</dd></div>
+    <div><dt>Contact</dt><dd><a href="mailto:{{ p.email | escape }}">{{ p.email | escape }}</a><br><a href="tel:{{ p.phone_e164 | escape }}">{{ p.phone | escape }}</a></dd></div>
+    <div><dt>Updated</dt><dd>{{ site.time | date: "%B %Y" }}</dd></div>
+  </dl>
+</header>
+
+<section class="sec" aria-labelledby="experience">
+  <h2 id="experience">Experience</h2>
+  <div class="sec-body">
+    {%- for job in cv.experience %}
+    <article class="job">
+      <h3 class="job-org">{% if job.url %}<a href="{{ job.url | escape }}">{{ job.org | escape }}</a>{% else %}{{ job.org | escape }}{% endif %}</h3>
+      <p class="job-place">{{ job.place | escape }}</p>
+      <ul class="job-roles">
+        {%- for r in job.roles %}
+        <li><span class="job-title">{{ r.title | escape }}</span> <span class="job-dates">{{ r.dates | escape }}</span></li>
+        {%- endfor %}
+      </ul>
+      {%- if job.intro %}
+      <p>{{ job.intro | escape }}</p>
+      {%- endif %}
+      {%- if job.points %}
+      <ul class="points">
+        {%- for pt in job.points %}
+        <li>{{ pt | escape }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="earlier">
+  <h2 id="earlier">Earlier roles</h2>
+  <div class="sec-body">
+    <ol class="rows">
+      {%- for e in cv.earlier %}
+      <li>
+        <p class="when">{{ e.years | escape }}</p>
+        <div class="what">
+          <h3>{{ e.title | escape }}</h3>
+          <p class="org">{{ e.org | escape }}</p>
+          <p class="desc">{{ e.note | escape }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+    <h3 class="sub-h">First jobs</h3>
+    <ul class="plain">
+      {%- for j in cv.first_jobs %}
+      <li>{{ j | escape }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="education">
+  <h2 id="education">Education</h2>
+  <div class="sec-body">
+    {%- for s in cv.education %}
+    <h3 class="job-org">{{ s.school | escape }}</h3>
+    <ul class="points">
+      {%- for i in s.items %}
+      <li>{{ i | escape }}</li>
+      {%- endfor %}
+    </ul>
+    {%- if s.note %}
+    <p class="note">{{ s.note | escape }}</p>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="licenses">
+  <h2 id="licenses">Licenses and certifications</h2>
+  <div class="sec-body">
+    <ul class="points">
+      {%- for c in cv.credentials %}
+      <li>{{ c | escape }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="honors">
+  <h2 id="honors">Honors</h2>
+  <div class="sec-body">
+    <ul class="points">
+      {%- for h in cv.honors %}
+      <li>{% if h.url %}<a href="{{ h.url | escape }}">{{ h.name | escape }}</a>{% else %}{{ h.name | escape }}{% endif %}. {{ h.note | escape }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="patents">
+  <h2 id="patents">Patents</h2>
+  <div class="sec-body">
+    <ol class="rows">
+      {%- for pt in cv.patents %}
+      <li>
+        <p class="when">{{ pt.year | escape }}</p>
+        <div class="what">
+          <h3>{{ pt.title | escape }}</h3>
+          <p class="org">{{ pt.role | escape }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="publications">
+  <h2 id="publications">Publications</h2>
+  <div class="sec-body">
+    <ol class="rows">
+      {%- assign papers = site.publications | where: "type", "paper" | sort: "date" | reverse %}
+      {%- for pub in papers %}
+      {% include pub-item.html pub=pub full=true %}
+      {%- endfor %}
+    </ol>
+    <p><a href="/publications/">Technical reports, talks, and press</a></p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="talks">
+  <h2 id="talks">Talks</h2>
+  <div class="sec-body">
+    <ol class="rows">
+      {%- for t in site.data.talks.talks %}
+      <li>
+        <p class="when">{{ t.year | escape }}</p>
+        <div class="what">
+          <h3>{% if t.url %}<a href="{{ t.url | escape }}">{{ t.title | escape }}</a>{% else %}{{ t.title | escape }}{% endif %}</h3>
+          <p class="org">{{ t.role | escape }}, {{ t.event | escape }}{% if t.place %}, {{ t.place | escape }}{% endif %}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="service">
+  <h2 id="service">Professional service</h2>
+  <div class="sec-body">
+    <ul class="points">
+      {%- for s in cv.service %}
+      <li>{{ s | escape }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

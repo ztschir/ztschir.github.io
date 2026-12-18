@@ -1,0 +1,25 @@
+# Runs the same Jekyll build that GitHub Pages uses, then checks the pages.
+# It runs on branches other than master, so a change can be checked before it goes live.
+name: Build check
+
+on:
+  push:
+    branches-ignore:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build with the GitHub Pages toolchain
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Check the built pages
+        run: python3 .github/check_site.py _site
