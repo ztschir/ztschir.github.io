@@ -1,0 +1,89 @@
+# Who the site is about. The page header, footer, contact links, and the
+# structured data that search engines read all come from this file.
+
+name: Zachary Tschirhart
+given_name: Zachary
+family_name: Tschirhart
+suffix: PE
+alternate_names:
+  - Zach Tschirhart
+  - Zachary S. Tschirhart
+job_title: Vice President of Technology
+employer:
+  name: Sustainment
+  url: https://www.sustainment.com
+city: Austin
+region: TX
+country: US
+location: Austin, Texas
+email: zach@tschirh.art
+image: /assets/img/zach-tschirhart-720.jpg
+x_handle: zachtschirhart
+
+# Shown in the footer and listed as the same person for search engines.
+links:
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/zachtschirhart
+  - name: GitHub
+    url: https://github.com/ztschir
+  - name: Google Scholar
+    url: https://scholar.google.com/citations?user=xSH5raQAAAAJ&hl=en
+  - name: ResearchGate
+    url: https://www.researchgate.net/profile/Zachary_Tschirhart
+  - name: X
+    url: https://x.com/zachtschirhart
+  - name: Keybase
+    url: https://keybase.io/ztschir
+
+alumni_of:
+  name: The University of Texas at Austin
+  url: https://www.utexas.edu
+  same_as: https://en.wikipedia.org/wiki/University_of_Texas_at_Austin
+
+credentials:
+  - name: Professional Engineer
+    category: license
+    issuer: Texas Board of Professional Engineers and Land Surveyors
+    issuer_type: GovernmentOrganization
+  - name: Private pilot certificate with instrument rating
+    category: certificate
+    issuer: Federal Aviation Administration
+    issuer_type: GovernmentOrganization
+  - name: M.S., Computational Science, Engineering, and Mathematics
+    category: degree
+    issuer: The University of Texas at Austin
+    issuer_type: CollegeOrUniversity
+  - name: B.S., Aerospace Engineering
+    category: degree
+    issuer: The University of Texas at Austin
+    issuer_type: CollegeOrUniversity
+  - name: B.S., Computer Science
+    category: degree
+    issuer: The University of Texas at Austin
+    issuer_type: CollegeOrUniversity
+  - name: B.S., Mathematics
+    category: degree
+    issuer: The University of Texas at Austin
+    issuer_type: CollegeOrUniversity
+
+awards:
+  - Best Student Paper, PEARC '20
+  - Overall winner, SC13 Student Cluster Competition
+  - Peter O'Donnell Graduate Fellowship
+
+knows_about:
+  - Artificial intelligence
+  - AI agents
+  - Machine learning
+  - High-performance computing
+  - Supercomputing
+  - Compilers
+  - Fortran
+  - OpenMP
+  - GPU programming
+  - Spacecraft flight software
+  - Computer vision
+  - Biometrics
+  - Design for manufacturability
+  - Manufacturing supply chains
+  - Engineering leadership

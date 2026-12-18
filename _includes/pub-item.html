@@ -1,0 +1,24 @@
+{%- assign pub = include.pub -%}
+<li>
+  <p class="when">{{ pub.date | date: "%Y" }}</p>
+  <div class="what">
+    <h3><a href="{{ pub.url | escape }}">{{ pub.title | escape }}</a></h3>
+    {%- if include.full and pub.authors %}
+    <p class="authors">{% for a in pub.authors %}{% if a contains "Tschirhart" %}<strong>{{ a | escape | replace: " ", "&nbsp;" }}</strong>{% else %}{{ a | escape | replace: " ", "&nbsp;" }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+    {%- endif %}
+    <p class="org">{{ pub.venue_short | escape }}{% if pub.award %}. <span class="award">{{ pub.award | escape }}</span>{% endif %}</p>
+    {%- if include.full %}
+    <ul class="inline-links">
+      {%- if pub.doi %}
+      <li><a href="https://doi.org/{{ pub.doi | escape }}">DOI</a></li>
+      {%- endif %}
+      {%- if pub.pdf %}
+      <li><a href="{{ pub.pdf | escape }}">{{ pub.pdf_label | default: "PDF" | escape }}</a></li>
+      {%- endif %}
+      {%- for l in pub.links %}
+      <li><a href="{{ l.url | escape }}">{{ l.label | escape }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</li>

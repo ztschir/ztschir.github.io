@@ -1,0 +1,130 @@
+---
+layout: default
+title: About
+seo_title: "Zachary Tschirhart, PE | Technology executive, AI and HPC"
+last_modified_at: 2026-12-17
+redirect_from:
+  - /about/
+  - /about.html
+  - /sitemap/
+---
+{%- assign p = site.data.profile -%}
+{%- assign cv = site.data.cv -%}
+<section class="tb tb-hero" aria-labelledby="name">
+  <figure class="tb-photo">
+    <picture>
+      <source type="image/avif" srcset="/assets/img/zach-tschirhart-360.avif 360w, /assets/img/zach-tschirhart-720.avif 720w" sizes="(min-width: 48em) 19rem, 100vw">
+      <source type="image/webp" srcset="/assets/img/zach-tschirhart-360.webp 360w, /assets/img/zach-tschirhart-720.webp 720w" sizes="(min-width: 48em) 19rem, 100vw">
+      <img src="/assets/img/zach-tschirhart-720.jpg" srcset="/assets/img/zach-tschirhart-360.jpg 360w, /assets/img/zach-tschirhart-720.jpg 720w" sizes="(min-width: 48em) 19rem, 100vw" width="720" height="900" alt="Headshot of Zachary Tschirhart" fetchpriority="high">
+    </picture>
+  </figure>
+  <div class="tb-main">
+    <h1 id="name" class="tb-name"><span>Zachary</span> <span>Tschirhart, PE</span></h1>
+    <div class="tb-lead">
+      <p>I run technology at <a href="https://www.sustainment.com">Sustainment</a>, an AI sourcing and procurement platform for U.S. manufacturers and the defense industrial base.</p>
+      <p>Before Sustainment I led the HPE Cray compiler team for Frontier, the first exascale supercomputer. Earlier roles include spacecraft flight software at Southwest Research Institute, iris recognition at EyeLock, and exascale research at AMD.</p>
+    </div>
+  </div>
+  <dl class="tb-fields">
+    <div><dt>Role</dt><dd>Vice President of Technology, Sustainment</dd></div>
+    <div><dt>License</dt><dd>Professional Engineer, Texas</dd></div>
+    <div><dt>Based in</dt><dd>Austin, Texas</dd></div>
+  </dl>
+</section>
+
+<ul class="hero-links" aria-label="Contact and profiles">
+  <li><a href="mailto:{{ p.email | escape }}">{{ p.email | escape }}</a></li>
+  <li><a href="https://www.linkedin.com/in/zachtschirhart">LinkedIn</a></li>
+  <li><a href="https://github.com/ztschir">GitHub</a></li>
+  <li><a href="https://scholar.google.com/citations?user=xSH5raQAAAAJ&amp;hl=en">Google Scholar</a></li>
+</ul>
+
+<section class="sec" aria-labelledby="current">
+  <h2 id="current">Current work</h2>
+  <div class="sec-body">
+    <p>I joined Sustainment in January 2025 to run data science and AI. Five months later, engineering, infrastructure, and QA moved under me too.</p>
+    <ul class="points">
+      <li>Technical lead on multimillion-dollar DARPA and DLA research awards, including a DARPA prototype that pairs AI design-for-manufacturability review with supplier matching.</li>
+      <li>Built AI agent services for procurement, quote comparison, and design-for-manufacturability review on a Kubernetes platform that serves commercial and government clouds from one codebase.</li>
+      <li>Grew the verified supplier database past 120,000 U.S. manufacturers.</li>
+      <li>Moved engineering from biweekly to daily production releases, with AI tools in use across the team.</li>
+      <li>Own platform security and incident response, and present technology to the board.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="career">
+  <h2 id="career">Career</h2>
+  <div class="sec-body">
+    <ol class="rows">
+      {%- for job in cv.experience %}
+      <li>
+        <p class="when">{{ job.years | escape }}</p>
+        <div class="what">
+          <h3>{{ job.roles[0].title | escape }}</h3>
+          <p class="org">{{ job.short | escape }}</p>
+          <p class="desc">{{ job.summary | escape }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+      <li>
+        <p class="when">2004 to 2015</p>
+        <div class="what">
+          <h3>Earlier roles</h3>
+          <p class="desc">Software and R&amp;D work at ForeFlight, TrackingPoint, IBM, and RW3 Technologies, plus GNSS receiver research in UT Austin's Radionavigation Lab.</p>
+        </div>
+      </li>
+    </ol>
+    <p><a href="/cv/">Read the full CV</a></p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="papers">
+  <h2 id="papers">Papers and talks</h2>
+  <div class="sec-body">
+    <ol class="rows">
+      {%- assign talk = site.data.talks.talks[0] %}
+      <li>
+        <p class="when">{{ talk.year | escape }}</p>
+        <div class="what">
+          <h3>{{ talk.title | escape }}</h3>
+          <p class="org">{{ talk.role | escape }}, {{ talk.event | escape }}</p>
+        </div>
+      </li>
+      {%- assign papers = site.publications | where: "type", "paper" | sort: "date" | reverse %}
+      {%- for pub in papers %}
+      {% include pub-item.html pub=pub %}
+      {%- endfor %}
+    </ol>
+    <p><a href="/publications/">All publications, reports, and talks</a></p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="credentials">
+  <h2 id="credentials">Credentials and honors</h2>
+  <div class="sec-body">
+    <ul class="points">
+      <li>Licensed Professional Engineer in Texas</li>
+      <li>Private pilot with an instrument rating</li>
+      <li>M.S. in Computational Science, Engineering, and Mathematics, plus B.S. degrees in aerospace engineering, computer science, and mathematics, all from UT Austin</li>
+      <li><a href="https://pearc.acm.org/pearc20/awards/">Best Student Paper</a>, PEARC '20</li>
+      <li><a href="https://news.utexas.edu/2013/12/02/tower-shines-for-supercomputing-win/">Overall winner</a>, SC13 Student Cluster Competition, with the UT Austin team</li>
+      <li>Peter O'Donnell Graduate Fellowship, Oden Institute</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="outside">
+  <h2 id="outside">Outside work</h2>
+  <div class="sec-body">
+    <p>I'm an instrument-rated private pilot and fly small planes around Texas. I've climbed for almost 20 years, mostly sport and trad routes around Austin. A good weekend for me is outdoors, or in the garage with a truck, the home lab, or the 3D printer.</p>
+    <p>For games, it's usually Factorio, Kerbal Space Program, or Spirit Island.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="contact">
+  <h2 id="contact">Contact</h2>
+  <div class="sec-body">
+    <p>Email is the best way to reach me: <a href="mailto:{{ p.email | escape }}">{{ p.email | escape }}</a>. I'm also on <a href="https://www.linkedin.com/in/zachtschirhart">LinkedIn</a>.</p>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+# Talks, panels, and press, newest first. Papers and reports live in _publications/.
+
+talks:
+  - title: Generative AI to Accelerate Manufacturing Supply Chains
+    role: Talk
+    event: Defense Manufacturing Conference
+    place: Orlando, Florida
+    year: 2026
+  - title: Supply Chain Innovation track
+    role: Speaker
+    event: F50 Physical AI Summit
+    place: Austin, Texas
+    year: 2026
+    url: https://www.meetup.com/svandroid/events/317382194/
+  - title: OpenMP API 6.0 and Modern Fortran Birds of a Feather sessions
+    role: Session leader
+    event: SC Conference
+    year: 2022 to 2024
+  - title: HPC system testing
+    role: Invited talk and panelist
+    event: SC Conference
+    year: 2022 to 2024
+
+press:
+  - title: CSEM Graduate Wins Best Student Paper at PEARC 2020
+    outlet: Oden Institute
+    date: July 2020
+    url: https://www.oden.utexas.edu/about/news/CSEMGraduateBestStudentPaperPEARC20/
+  - title: Oden Institute's CSEM Graduate Wins Best Student Paper at PEARC 2020
+    outlet: HPCwire
+    date: July 2020
+    url: https://www.hpcwire.com/off-the-wire/oden-institutes-csem-graduate-wins-best-student-paper-at-pearc-2020/
+  - title: Tower Shines for Supercomputing Win
+    outlet: UT News
+    date: December 2013
+    url: https://news.utexas.edu/2013/12/02/tower-shines-for-supercomputing-win/

@@ -1,0 +1,10 @@
+<header class="site-header">
+  <a class="wordmark" href="/">tschirh.art</a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>About</a></li>
+      <li><a href="/cv/"{% if page.url == "/cv/" %} aria-current="page"{% endif %}>CV</a></li>
+      <li><a href="/publications/"{% if page.url == "/publications/" %} aria-current="page"{% elsif page.collection == "publications" %} class="in-section"{% endif %}>Publications</a></li>
+    </ul>
+  </nav>
+</header>

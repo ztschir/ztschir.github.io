@@ -1,0 +1,82 @@
+---
+layout: default
+title: Publications and talks
+permalink: /publications/
+description: >-
+  Papers, reports, and talks by Zachary Tschirhart on GPU programming models,
+  Fortran portability, machine learning on spaceflight hardware, and GPS
+  phenotyping.
+last_modified_at: 2026-12-17
+redirect_from:
+  - /talks/
+  - /publication/2013-12-03-tower-shines-for-supercomputing-win
+---
+{%- assign papers = site.publications | where: "type", "paper" | sort: "date" | reverse -%}
+{%- assign reports = site.publications | where: "type", "report" | sort: "date" | reverse -%}
+<header class="tb">
+  <div class="tb-main">
+    <h1 class="tb-title">Publications and talks</h1>
+    <p class="tb-sub">Peer-reviewed papers, technical reports, talks, and press coverage. Citation counts are on my <a href="https://scholar.google.com/citations?user=xSH5raQAAAAJ&amp;hl=en">Google Scholar profile</a>.</p>
+  </div>
+  <dl class="tb-fields">
+    <div><dt>Peer-reviewed papers</dt><dd>{{ papers | size }}</dd></div>
+    <div><dt>Technical reports</dt><dd>{{ reports | size }}</dd></div>
+    <div><dt>Topics</dt><dd>GPU programming, HPC, spaceflight ML</dd></div>
+  </dl>
+</header>
+
+<section class="sec" aria-labelledby="papers">
+  <h2 id="papers">Peer-reviewed papers</h2>
+  <div class="sec-body">
+    <ol class="rows">
+      {%- for pub in papers %}
+      {% include pub-item.html pub=pub full=true %}
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="reports">
+  <h2 id="reports">Technical reports</h2>
+  <div class="sec-body">
+    <ol class="rows">
+      {%- for pub in reports %}
+      {% include pub-item.html pub=pub full=true %}
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="talks">
+  <h2 id="talks">Talks</h2>
+  <div class="sec-body">
+    <ol class="rows">
+      {%- for t in site.data.talks.talks %}
+      <li>
+        <p class="when">{{ t.year | escape }}</p>
+        <div class="what">
+          <h3>{% if t.url %}<a href="{{ t.url | escape }}">{{ t.title | escape }}</a>{% else %}{{ t.title | escape }}{% endif %}</h3>
+          <p class="org">{{ t.role | escape }}, {{ t.event | escape }}{% if t.place %}, {{ t.place | escape }}{% endif %}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="press">
+  <h2 id="press">Press</h2>
+  <div class="sec-body">
+    <ol class="rows">
+      {%- for item in site.data.talks.press %}
+      <li>
+        <p class="when">{{ item.date | escape }}</p>
+        <div class="what">
+          <h3><a href="{{ item.url | escape }}">{{ item.title | escape }}</a></h3>
+          <p class="org">{{ item.outlet | escape }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

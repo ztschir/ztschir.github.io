@@ -1,0 +1,246 @@
+# Career data for the home page and the CV page.
+# "short" and "summary" appear on the home page. "org", "intro", and "points" appear on the CV.
+# Keep the newest role first.
+
+experience:
+  - org: Sustainment Technologies, Inc.
+    short: Sustainment
+    url: https://www.sustainment.com
+    place: Austin, Texas
+    years: 2025 to present
+    roles:
+      - title: Vice President of Technology
+        dates: June 2025 to present
+      - title: Vice President of Data Science
+        dates: January 2025 to June 2025
+    summary: >-
+      Run engineering, data science, infrastructure, QA, and security for an
+      AI sourcing and procurement platform built for U.S. manufacturers and the
+      defense industrial base.
+    intro: >-
+      Sustainment is a venture-backed public benefit corporation that runs an
+      AI-native sourcing and procurement platform for U.S. manufacturers and
+      the defense industrial base. I joined to run data science and AI, and
+      five months in the CEO moved engineering, infrastructure, and QA under me.
+    points:
+      - >-
+        Technical lead on multimillion-dollar DARPA and DLA research awards in
+        2026. Both followed an earlier DLA project that made 5,000 military
+        standards searchable in plain language.
+      - >-
+        Wrote the technical approach for the DARPA prototype, which pairs AI
+        design-for-manufacturability review with supplier matching.
+      - >-
+        Moved production onto Kubernetes and built AI agent services for
+        procurement, quote comparison, and design-for-manufacturability review.
+        A model layer switches AI vendors by configuration to meet government
+        rules, and one codebase serves both commercial and government clouds.
+      - >-
+        Delivered the company's government platform to DLA users and moved it
+        into AWS GovCloud.
+      - >-
+        Grew the verified supplier database past 120,000 U.S. manufacturers and
+        10 million data points, with entity resolution across federal and
+        commercial records and a human verification program.
+      - >-
+        Moved engineering from biweekly to daily production releases, cut cycle
+        time by more than 40% over two quarters, and brought AI tools into use
+        across the whole team.
+      - >-
+        Reorganized engineering, data science, and infrastructure into
+        cross-functional teams for agent development, evaluation, and data,
+        made key hires and promotions, and wrote the three-year capacity plan.
+      - >-
+        Own platform security and incident response and present technology to
+        the board. Wrote the investor technical due-diligence package.
+
+  - org: Hewlett Packard Enterprise
+    short: Hewlett Packard Enterprise
+    url: https://www.hpe.com
+    place: Austin, Texas
+    years: 2021 to 2025
+    roles:
+      - title: Senior Software Engineering Manager
+        dates: February 2023 to January 2025
+      - title: Software Engineering Manager
+        dates: November 2021 to February 2023
+    summary: >-
+      Ran the Cray Programming Environment group, mainly the Cray Compiler
+      Environment team, for supercomputers including Frontier.
+    intro: >-
+      Managed the HPE Cray Programming Environment group, mainly the Cray
+      Compiler Environment team: the Fortran front end and runtime, compiler
+      modules, and CI/CD for systems including Frontier, the first exascale
+      supercomputer.
+    points:
+      - >-
+        Delivered new Fortran standards and OpenMP and OpenACC offload across
+        CPU and GPU architectures.
+      - >-
+        Moved the teams from a research culture to production, customer-focused
+        delivery, with package-based continuous deployment, testing dashboards,
+        LLM-built documentation, and an internal wiki. The HPC/AI business unit
+        later adopted these practices.
+      - >-
+        Co-authored an SC24 workshop paper on GPU portability of Fortran's do
+        concurrent.
+      - >-
+        Served on the SC Applications, HPCTESTS, and WACCPD program committees,
+        chaired an SC24 papers session, and took part in the High Performance
+        Software Foundation Technical Advisory Council.
+
+  - org: Southwest Research Institute
+    short: Southwest Research Institute
+    url: https://www.swri.org
+    place: Austin, Texas
+    years: 2020 to 2021
+    roles:
+      - title: Lead Computer Scientist, Department of Space Avionics
+        dates: October 2020 to November 2021
+    summary: >-
+      Led a software team that designed, built, and verified spacecraft and
+      instrument flight software.
+    intro: >-
+      Led a software team that designed, developed, and verified flight
+      software for spacecraft and instruments.
+    points:
+      - >-
+        Co-authored an IEEE Aerospace Conference paper on running machine
+        learning on constrained spaceflight hardware.
+
+  - org: EyeLock
+    short: EyeLock
+    place: Austin, Texas
+    years: 2018 to 2020
+    roles:
+      - title: Director of Research and Development
+        dates: August 2019 to October 2020
+      - title: Lead R&D Engineer
+        dates: September 2018 to August 2019
+    summary: >-
+      System architect for iris-recognition products, leading the embedded
+      algorithm and R&D teams.
+    intro: >-
+      System architect for iris-recognition products at the Austin embedded
+      R&D center. Led the embedded algorithm and R&D teams, their roadmaps, and
+      their schedules.
+    points:
+      - Led the technical team that won a multi-year, multimillion-dollar customer contract.
+      - Built simulation software that predicted hardware performance and yields.
+      - Ran third-party testing and certification.
+
+  - org: AMD Research
+    short: AMD Research
+    url: https://www.amd.com/en/corporate/research.html
+    place: Austin, Texas
+    years: 2014 to 2018
+    roles:
+      - title: Scientific Applications Research Scientist
+        dates: June 2017 to September 2018
+      - title: Scientific Applications Postgraduate Researcher
+        dates: August 2014 to September 2016
+    summary: >-
+      On the small team that wrote DOE proposals, including the winning $600M
+      Frontier exascale contract.
+    points:
+      - >-
+        Member of the small team that wrote DOE proposals, including the winning
+        $600M Frontier exascale contract, and liaison between DOE and AMD
+        Research on exascale architectures.
+      - >-
+        Ported hydrodynamics, molecular dynamics, and neutron-transport codes to
+        AMD hardware with OpenMP, OpenACC, MPI, OpenCL, and C++ AMP.
+      - >-
+        Co-authored the IISWC 2015 paper on programming models for
+        heterogeneous systems.
+
+  - org: Oden Institute for Computational Engineering and Sciences, UT Austin
+    short: Oden Institute, UT Austin
+    url: https://www.oden.utexas.edu
+    place: Austin, Texas
+    years: 2016 to 2017
+    roles:
+      - title: Graduate Research Fellow, Peter O'Donnell Fellowship
+        dates: September 2016 to June 2017
+    summary: >-
+      Full-time PhD-track research between the AMD roles, on MRI cancer
+      detection and GPS phenotyping from phone sensor data.
+    intro: >-
+      Full-time PhD-track research between the AMD roles, funded by the
+      O'Donnell Foundation: MRI cancer detection, and GPS phenotyping with
+      mobile sensor data. The phenotyping work became the PEARC '20 Best
+      Student Paper.
+
+# Older roles, listed on the CV without the detail above.
+earlier:
+  - title: Software Engineer Consultant
+    org: ForeFlight
+    years: 2014 to 2015
+    note: Built drivers and interfaces for avionics hardware used by the ForeFlight iPad app.
+  - title: R&D Engineer
+    org: TrackingPoint
+    years: 2013 to 2014
+    note: Worked on computer-vision tracking and embedded Linux, and built an autonomous robot to test tracking accuracy.
+  - title: Software Developer, Real-time and Team Collaboration
+    org: IBM
+    years: 2012 to 2013
+    note: Built automated build verification for the Sametime iOS app.
+  - title: Engineer
+    org: IdeationSystems
+    years: 2012 to 2013
+    note: Designed lab hardware and curriculum for teaching engineering students.
+  - title: Co-founder and Software Developer
+    org: Knudge.Me
+    years: 2011 to 2012
+    note: Prototype personal-finance app that predicted spending from bank data.
+  - title: Software Developer
+    org: RW3 Technologies
+    years: 2010 to 2012
+    note: Helped build the company's first iOS product.
+  - title: Undergraduate Research Assistant, Radionavigation Lab
+    org: The University of Texas at Austin
+    years: 2009 to 2010
+    note: Software and circuit boards for a software GNSS receiver built with Cornell University.
+
+# First jobs, listed by name only.
+first_jobs:
+  - Business Intelligence Intern, MPower Mobile, 2008 to 2009
+  - Computer Engineer Intern, IGT, 2008
+  - Computer Technician, Computer Nerdz, 2005 to 2007 and 2008
+  - Computer Sales Associate, Best Buy, 2005
+  - Tivoli Intern, IBM, 2004
+
+education:
+  - school: The University of Texas at Austin
+    items:
+      - M.S., Computational Science, Engineering, and Mathematics, Oden Institute, 2020
+      - B.S., Aerospace Engineering, 2014
+      - B.S., Computer Science, 2014
+      - B.S., Mathematics, 2014
+      - Certificate in Computational Science and Engineering, 2014
+    note: The three bachelor's degrees were earned at the same time.
+
+credentials:
+  - Professional Engineer, Texas, licensed 2020
+  - Private pilot, instrument rated
+  - General Class amateur radio license
+  - Lean Six Sigma Green Belt
+  - NASA C/Trick training, 2010
+
+honors:
+  - name: Best Student Paper, PEARC '20
+    note: For GPS phenotyping with mobile sensor data, in the machine learning and AI track.
+    url: https://pearc.acm.org/pearc20/awards/
+  - name: Overall winner, SC13 Student Cluster Competition
+    note: With the UT Austin team.
+    url: https://news.utexas.edu/2013/12/02/tower-shines-for-supercomputing-win/
+  - name: Peter O'Donnell Graduate Fellowship
+    note: Oden Institute, The University of Texas at Austin, 2016.
+
+service:
+  - Session chair, SC24 Papers
+  - SC conference committees for the Student Cluster Competition, Applications, Panels, and Birds of a Feather, 2022 to 2026
+  - Session leader, SC Birds of a Feather on the OpenMP API 6.0 and on Modern Fortran, 2022 to 2024
+  - Invited talk and panelist, HPC system testing, 2022 to 2024
+  - Program committees for WACCPD and HPCTESTS, and evaluator for the CGO Student Research Competition, 2023 to 2026
+  - Participant, High Performance Software Foundation Technical Advisory Council, 2024
