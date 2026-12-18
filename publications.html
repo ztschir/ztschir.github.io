@@ -16,12 +16,12 @@ redirect_from:
 <header class="tb">
   <div class="tb-main">
     <h1 class="tb-title">Publications and talks</h1>
-    <p class="tb-sub">Peer-reviewed papers, technical reports, talks, and press coverage. Citation counts are on my <a href="https://scholar.google.com/citations?user=xSH5raQAAAAJ&amp;hl=en">Google Scholar profile</a>.</p>
+    <p class="tb-sub">Peer-reviewed papers, technical reports, patents, talks, and press coverage. Citation counts are on my <a href="https://scholar.google.com/citations?user=xSH5raQAAAAJ&amp;hl=en">Google Scholar profile</a>.</p>
   </div>
   <dl class="tb-fields">
     <div><dt>Peer-reviewed papers</dt><dd>{{ papers | size }}</dd></div>
     <div><dt>Technical reports</dt><dd>{{ reports | size }}</dd></div>
-    <div><dt>Topics</dt><dd>GPU programming, HPC, spaceflight ML</dd></div>
+    <div><dt>Patents pending</dt><dd>{{ site.data.cv.patents | size }}</dd></div>
   </dl>
 </header>
 
@@ -42,6 +42,23 @@ redirect_from:
     <ol class="rows">
       {%- for pub in reports %}
       {% include pub-item.html pub=pub full=true %}
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="patents">
+  <h2 id="patents">Patents</h2>
+  <div class="sec-body">
+    <ol class="rows">
+      {%- for pt in site.data.cv.patents %}
+      <li>
+        <p class="when">{{ pt.year | escape }}</p>
+        <div class="what">
+          <h3>{{ pt.title | escape }}</h3>
+          <p class="org">{{ pt.role | escape }}</p>
+        </div>
+      </li>
       {%- endfor %}
     </ol>
   </div>

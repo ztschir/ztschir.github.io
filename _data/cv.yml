@@ -30,11 +30,19 @@ experience:
       - >-
         Wrote the technical approach for the DARPA prototype, which pairs AI
         design-for-manufacturability review with supplier matching.
+      - Lead inventor on the AI design-for-manufacturability review agent, patent pending.
+      - >-
+        Built the compliance record that primes and federal buyers require:
+        SOC 2 Type II with no exceptions, NIST SP 800-171 with no findings, a
+        third-party CMMC Level 2 certificate for the controlled-data
+        environment, and a FedRAMP 20x Marketplace listing for the government
+        platform.
       - >-
         Moved production onto Kubernetes and built AI agent services for
         procurement, quote comparison, and design-for-manufacturability review.
         A model layer switches AI vendors by configuration to meet government
         rules, and one codebase serves both commercial and government clouds.
+      - Cut annual AWS spend by more than $300,000 over 2025 and 2026.
       - >-
         Delivered the company's government platform to DLA users and moved it
         into AWS GovCloud.
@@ -221,7 +229,7 @@ education:
     note: The three bachelor's degrees were earned at the same time.
 
 credentials:
-  - Professional Engineer, Texas, licensed 2020
+  - Professional Engineer, Texas, license 139397, licensed since 2020
   - Private pilot, instrument rated
   - General Class amateur radio license
   - Lean Six Sigma Green Belt
@@ -236,6 +244,14 @@ honors:
     url: https://news.utexas.edu/2013/12/02/tower-shines-for-supercomputing-win/
   - name: Peter O'Donnell Graduate Fellowship
     note: Oden Institute, The University of Texas at Austin, 2016.
+
+patents:
+  - title: AI design-for-manufacturability review agent
+    role: Lead inventor, patent pending
+    year: 2026
+  - title: Part-to-machine capability matching
+    role: Co-inventor, patent pending
+    year: 2025
 
 service:
   - Session chair, SC24 Papers

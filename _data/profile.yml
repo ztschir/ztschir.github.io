@@ -17,6 +17,9 @@ region: TX
 country: US
 location: Austin, Texas
 email: zach@tschirh.art
+phone: 512-922-3379
+phone_e164: "+15129223379"
+pe_license: "139397"
 image: /assets/img/zach-tschirhart-720.jpg
 x_handle: zachtschirhart
 
@@ -43,6 +46,7 @@ alumni_of:
 credentials:
   - name: Professional Engineer
     category: license
+    identifier: "139397"
     issuer: Texas Board of Professional Engineers and Land Surveyors
     issuer_type: GovernmentOrganization
   - name: Private pilot certificate with instrument rating

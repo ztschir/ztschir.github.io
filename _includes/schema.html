@@ -31,13 +31,14 @@
       "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ p.alumni_of.name | jsonify }}, "url": {{ p.alumni_of.url | jsonify }}, "sameAs": {{ p.alumni_of.same_as | jsonify }} },
       "hasCredential": [
         {%- for c in p.credentials %}
-        { "@type": "EducationalOccupationalCredential", "name": {{ c.name | jsonify }}, "credentialCategory": {{ c.category | jsonify }}, "recognizedBy": { "@type": {{ c.issuer_type | jsonify }}, "name": {{ c.issuer | jsonify }} } }{% unless forloop.last %},{% endunless %}
+        { "@type": "EducationalOccupationalCredential", "name": {{ c.name | jsonify }}, "credentialCategory": {{ c.category | jsonify }},{% if c.identifier %} "identifier": {{ c.identifier | jsonify }},{% endif %} "recognizedBy": { "@type": {{ c.issuer_type | jsonify }}, "name": {{ c.issuer | jsonify }} } }{% unless forloop.last %},{% endunless %}
         {%- endfor %}
       ],
       "award": {{ p.awards | jsonify }},
       "knowsAbout": {{ p.knows_about | jsonify }},
       "address": { "@type": "PostalAddress", "addressLocality": {{ p.city | jsonify }}, "addressRegion": {{ p.region | jsonify }}, "addressCountry": {{ p.country | jsonify }} },
       "email": {{ p.email | prepend: "mailto:" | jsonify }},
+      "telephone": {{ p.phone_e164 | jsonify }},
       "url": {{ "/" | absolute_url | jsonify }},
       "image": {{ p.image | absolute_url | jsonify }},
       "sameAs": [

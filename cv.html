@@ -20,7 +20,7 @@ redirect_from:
   </div>
   <dl class="tb-fields">
     <div><dt>Name</dt><dd>Zachary S. Tschirhart, PE</dd></div>
-    <div><dt>Contact</dt><dd><a href="mailto:{{ p.email | escape }}">{{ p.email | escape }}</a></dd></div>
+    <div><dt>Contact</dt><dd><a href="mailto:{{ p.email | escape }}">{{ p.email | escape }}</a><br><a href="tel:{{ p.phone_e164 | escape }}">{{ p.phone | escape }}</a></dd></div>
     <div><dt>Updated</dt><dd>{{ site.time | date: "%B %Y" }}</dd></div>
   </dl>
 </header>
@@ -112,6 +112,23 @@ redirect_from:
       <li>{% if h.url %}<a href="{{ h.url | escape }}">{{ h.name | escape }}</a>{% else %}{{ h.name | escape }}{% endif %}. {{ h.note | escape }}</li>
       {%- endfor %}
     </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="patents">
+  <h2 id="patents">Patents</h2>
+  <div class="sec-body">
+    <ol class="rows">
+      {%- for pt in cv.patents %}
+      <li>
+        <p class="when">{{ pt.year | escape }}</p>
+        <div class="what">
+          <h3>{{ pt.title | escape }}</h3>
+          <p class="org">{{ pt.role | escape }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
   </div>
 </section>
 
