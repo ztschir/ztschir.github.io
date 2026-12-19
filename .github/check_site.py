@@ -1,10 +1,11 @@
 """Checks a built copy of the site. Usage: python3 .github/check_site.py _site
 
 Fails if a page is missing its title, description, canonical link, social image,
-or single h1, if structured data does not parse, if Liquid leaked into the
-output, or if an expected page, redirect, or sitemap entry is missing.
+or single h1, if structured data does not parse or has a date Google can't
+read, if Liquid leaked into the output, or if an expected page, redirect, or sitemap entry is missing.
 """
 import json
+from datetime import date, datetime
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -18,6 +19,26 @@ errors = []
 def error(path, msg):
     errors.append(f"{path}: {msg}")
     print(f"::error title=Site check::{path}: {msg}")
+
+
+def check_dates(path, node):
+    """Google wants a full date and time with a time zone in dateModified and
+    dateCreated, and an ISO 8601 date or date and time in datePublished."""
+    for key in ("dateModified", "dateCreated"):
+        if key in node:
+            value = str(node[key])
+            try:
+                ok = "T" in value and datetime.fromisoformat(value).tzinfo is not None
+            except ValueError:
+                ok = False
+            if not ok:
+                error(path, f"{key} is not an ISO 8601 date and time with a time zone: {value}")
+    if "datePublished" in node:
+        value = str(node["datePublished"])
+        try:
+            (datetime if "T" in value else date).fromisoformat(value)
+        except ValueError:
+            error(path, f"datePublished is not an ISO 8601 date: {value}")
 
 
 class Page(HTMLParser):
@@ -125,6 +146,8 @@ for f in sorted(SITE.rglob("*.html")):
             error(rel, f"structured data does not parse: {e}")
             continue
         types = [node.get("@type") for node in data.get("@graph", [])]
+        for node in data.get("@graph", []):
+            check_dates(rel, node)
         if "Person" not in types or "WebSite" not in types:
             error(rel, f"structured data lacks Person or WebSite: {types}")
     if rel.startswith("publication/") and "citation_title" not in p.meta and "Report" not in html:

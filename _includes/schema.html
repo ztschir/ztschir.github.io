@@ -57,7 +57,7 @@
       "isPartOf": { "@id": {{ site_id | jsonify }} },
       "about": { "@id": {{ person_id | jsonify }} },
       "mainEntity": { "@id": {{ person_id | jsonify }} },
-      "dateModified": {{ site.time | date: "%Y-%m-%d" | jsonify }}
+      "dateModified": {{ site.time | date_to_xmlschema | jsonify }}
     }
     {%- else %},
     {
