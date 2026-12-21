@@ -38,7 +38,6 @@
       "knowsAbout": {{ p.knows_about | jsonify }},
       "address": { "@type": "PostalAddress", "addressLocality": {{ p.city | jsonify }}, "addressRegion": {{ p.region | jsonify }}, "addressCountry": {{ p.country | jsonify }} },
       "email": {{ p.email | prepend: "mailto:" | jsonify }},
-      "telephone": {{ p.phone_e164 | jsonify }},
       "url": {{ "/" | absolute_url | jsonify }},
       "image": {{ p.image | absolute_url | jsonify }},
       "sameAs": [
