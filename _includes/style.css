@@ -39,7 +39,6 @@ p,ul,ol,dl,dd,figure{margin:0}
 a{color:inherit;text-decoration-line:underline;text-decoration-color:var(--red);text-decoration-thickness:1px;text-underline-offset:.22em}
 a:hover{color:var(--red)}
 a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-a[href^="tel:"]{white-space:nowrap}
 ::selection{background:var(--red);color:var(--paper)}
 strong{font-weight:700}
 
