@@ -5,6 +5,7 @@ or single h1, if structured data does not parse or has a date Google can't
 read, if Liquid leaked into the output, or if an expected page, redirect, or sitemap entry is missing.
 """
 import json
+import re
 from datetime import date, datetime
 import sys
 import xml.etree.ElementTree as ET
@@ -81,7 +82,7 @@ class Page(HTMLParser):
 
 
 required = [
-    "index.html", "cv/index.html", "publications/index.html", "404.html",
+    "index.html", "bio/index.html", "cv/index.html", "publications/index.html", "404.html",
     "sitemap.xml", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png",
     "assets/img/og-card.jpg", "assets/img/icon.svg", "assets/fonts/b612-400.woff2",
     "assets/fonts/b612-700.woff2", "images/20250114_zach_0024_web.jpg",
@@ -106,6 +107,11 @@ required += [f"publication/{slug}.html" for slug in publications]
 for rel in required:
     if not (SITE / rel).is_file():
         error(rel, "expected file is missing")
+
+# IndexNow reads the key from a file at the root that is named after it.
+keys = [f for f in SITE.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", f.stem)]
+if len(keys) != 1 or keys[0].read_text(encoding="utf-8").strip() != keys[0].stem:
+    error("IndexNow key", "expected one <key>.txt at the root that holds its own name")
 
 for rel, target in redirects.items():
     f = SITE / rel
@@ -154,7 +160,9 @@ for f in sorted(SITE.rglob("*.html")):
         error(rel, "paper page has no Google Scholar citation tags")
 
 checks = {
-    "index.html": ["Zachary", "Tschirhart, PE", "Portability of Fortran", "Exploring Parallel Programming Models", "Read the full CV"],
+    "index.html": ["Zachary", "Tschirhart, PE", "Zach Tschirhart", "/bio/", "Portability of Fortran", "Exploring Parallel Programming Models", "Read the full CV"],
+    "bio/index.html": ["About Zach Tschirhart", "Zachary Tschirhart, PE", "ProfilePage", "Speaker bio", "orcid.org/0000-0002-2968-6531"],
+    "llms.txt": ["# Zachary Tschirhart, PE", "Zach Tschirhart", "https://tschirh.art/bio/"],
     "cv/index.html": ["Sustainment Technologies, Inc.", "Hewlett Packard Enterprise", "First jobs", "Professional service"],
     "publications/index.html": ["PROPHECY", "Trick Optimization", "Tower Shines for Supercomputing Win", "Generative AI to Accelerate"],
 }
@@ -165,11 +173,13 @@ for rel, needles in checks.items():
         for n in needles:
             if n not in text:
                 error(rel, f"expected text not found: {n}")
+        if "{{" in text or "{%" in text:
+            error(rel, "Liquid tags leaked into the output")
 
 try:
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in ET.parse(SITE / "sitemap.xml").getroot().findall("s:url/s:loc", ns)]
-    for want in [f"{BASE}/", f"{BASE}/cv/", f"{BASE}/publications/", f"{BASE}/publication/{publications[0]}"]:
+    for want in [f"{BASE}/", f"{BASE}/bio/", f"{BASE}/cv/", f"{BASE}/publications/", f"{BASE}/publication/{publications[0]}"]:
         if want not in locs:
             error("sitemap.xml", f"missing {want}")
     if any("404" in (u or "") for u in locs):

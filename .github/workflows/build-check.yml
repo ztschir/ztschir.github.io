@@ -16,6 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # check_dates.py compares page dates with the history
+      - name: Check the page dates
+        run: python3 .github/check_dates.py
       - name: Build with the GitHub Pages toolchain
         uses: actions/jekyll-build-pages@v1
         with:

@@ -8,15 +8,23 @@ The site has no JavaScript and no theme gem. Each page is one HTML file with its
 
 | To change | Edit |
 | --- | --- |
-| Name, links, credentials, and what search engines read about me | `_data/profile.yml` |
+| Name, bios, links, credentials, and what search engines and AI assistants read about me | `_data/profile.yml` |
 | Jobs, education, licenses, honors, and service | `_data/cv.yml` |
 | Talks and press | `_data/talks.yml` |
 | A paper or report | one file per item in `_publications/` |
 | Home page text | `index.html` |
+| Bio page layout and quick facts | `bio.html` |
 | Colors, type, and layout | `_includes/style.css` |
 | Search and social tags, structured data | `_includes/head.html`, `_includes/schema.html` |
 
-The home page's career list and the CV both read `_data/cv.yml`, so a new job goes in one place. When a page changes, update its `last_modified_at` date so the sitemap tells search engines.
+The home page's career list and the CV both read `_data/cv.yml`, so a new job goes in one place. The bio page, `llms.txt`, and the structured data read the bios in `_data/profile.yml`.
+
+## Search engines and AI assistants
+
+- When a page or its data changes, set the page's `last_modified_at` to that date. The sitemap repeats it, and search engines use it to decide what to read again. The build check fails when a date is stale.
+- After each deploy, `.github/workflows/indexnow.yml` tells Bing and the other IndexNow search engines which pages changed. The 32-character `.txt` file at the root is the IndexNow key, which is public by design. Google doesn't use IndexNow, so request a recrawl in Search Console when a change is urgent.
+- `robots.txt` lets every crawler in, including the ones for ChatGPT, Claude, and Gemini.
+- `llms.txt` is optional. Google says Search ignores it, and AI crawlers rarely ask for it.
 
 ## Adding a paper
 
