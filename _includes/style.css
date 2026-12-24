@@ -117,6 +117,12 @@ strong{font-weight:700}
 .tb .authors{margin-top:.875rem}
 .award{color:var(--red)}
 
+/* Quick facts on the bio page */
+.facts>div{display:grid;gap:.1rem 1.5rem;padding:.75rem 0;border-top:1px solid var(--rule-soft)}
+.facts>div:first-child{padding-top:0;border-top:0}
+.facts dt{font-family:var(--tech);font-size:.9375rem;line-height:1.5;padding-top:.1em}
+@media (min-width:40em){.facts>div{grid-template-columns:8.75rem minmax(0,1fr)}}
+
 /* CV entries */
 .job>*+*{margin-top:.75rem}
 .job+.job{margin-top:2.25rem;padding-top:2.25rem;border-top:1px solid var(--rule-soft)}

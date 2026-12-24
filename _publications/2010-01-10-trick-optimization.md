@@ -3,6 +3,7 @@ title: "Trick Optimization"
 type: report
 permalink: /publication/2010-01-10-trick-optimization
 date: 2010-01-10
+last_modified_at: 2026-12-23
 description: >-
   UT Austin and NASA JSC report on adding an iterative optimization method to
   NASA's Trick simulation framework.

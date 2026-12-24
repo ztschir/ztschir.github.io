@@ -3,6 +3,7 @@ title: "Exploring Parallel Programming Models for Heterogeneous Computing System
 type: paper
 permalink: /publication/2015-10-4-exploring-parallel-programming-models-for-heterogeneous-computing-systems
 date: 2015-10-04
+last_modified_at: 2026-12-23
 description: >-
   IEEE IISWC 2015 paper comparing C++ AMP and OpenACC with OpenCL for
   performance and productivity on CPU-GPU systems and APUs.

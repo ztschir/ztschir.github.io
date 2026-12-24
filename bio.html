@@ -1,0 +1,76 @@
+---
+layout: default
+title: Bio and headshot
+permalink: /bio/
+description: >-
+  Bios of three lengths, quick facts, and a headshot for Zach Tschirhart
+  (Zachary Tschirhart, PE), Vice President of Technology at Sustainment in
+  Austin, Texas.
+last_modified_at: 2026-12-23
+profile_page: true
+---
+{%- assign p = site.data.profile -%}
+{%- assign scholar = p.links | where: "name", "Google Scholar" | first -%}
+{%- assign linkedin = p.links | where: "name", "LinkedIn" | first -%}
+<header class="tb">
+  <div class="tb-main">
+    <h1 class="tb-title">About {{ p.goes_by | escape }}</h1>
+    <p class="tb-sub">Bios and a headshot for event programs, introductions, and articles. Use whichever length fits.</p>
+  </div>
+  <dl class="tb-fields">
+    <div><dt>Name</dt><dd>{{ p.name | escape }}, {{ p.suffix | escape }}</dd></div>
+    <div><dt>Goes by</dt><dd>{{ p.goes_by | escape }}</dd></div>
+    <div><dt>Role</dt><dd>{{ p.job_title | escape }}, {{ p.employer.name | escape }}</dd></div>
+  </dl>
+</header>
+
+<section class="sec" aria-labelledby="one-line">
+  <h2 id="one-line">One line</h2>
+  <div class="sec-body">
+    <p>{{ p.bio_line | escape }}</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="short">
+  <h2 id="short">Short bio</h2>
+  <div class="sec-body">
+    {%- for para in p.bio %}
+    <p>{{ para | escape }}</p>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="speaker">
+  <h2 id="speaker">Speaker bio</h2>
+  <div class="sec-body">
+    <p>{{ p.speaker_bio | escape }}</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="facts">
+  <h2 id="facts">Quick facts</h2>
+  <div class="sec-body">
+    <dl class="facts">
+      <div><dt>Also written</dt><dd>{{ p.alternate_names | join: " and " | escape }}. Papers use Z.&nbsp;S.&nbsp;Tschirhart and Z.&nbsp;Tschirhart.</dd></div>
+      <div><dt>Based in</dt><dd>{{ p.location | escape }}</dd></div>
+      <div><dt>License</dt><dd>Professional Engineer, Texas No. {{ p.pe_license | escape }}, since 2020</dd></div>
+      <div><dt>Education</dt><dd>M.S. in Computational Science, Engineering, and Mathematics (2020), and B.S. degrees in aerospace engineering, computer science, and mathematics (2014), {{ p.alumni_of.name | escape }}</dd></div>
+      <div><dt>Topics</dt><dd>AI agents, high-performance computing, compilers, spacecraft flight software, biometrics, and manufacturing supply chains</dd></div>
+      <div><dt>Research</dt><dd><a href="https://orcid.org/{{ p.orcid | escape }}">ORCID {{ p.orcid | escape }}</a> and <a href="{{ scholar.url | escape }}">Google Scholar</a></dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:{{ p.email | escape }}">{{ p.email | escape }}</a> or <a href="{{ linkedin.url | escape }}">LinkedIn</a></dd></div>
+    </dl>
+    <p>Jobs, papers, and talks are on the <a href="/cv/">CV</a>.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="headshot">
+  <h2 id="headshot">Headshot</h2>
+  <div class="sec-body">
+    <picture>
+      <source type="image/avif" srcset="/assets/img/zach-tschirhart-360.avif">
+      <source type="image/webp" srcset="/assets/img/zach-tschirhart-360.webp">
+      <img src="/assets/img/zach-tschirhart-360.jpg" width="360" height="450" alt="Headshot of {{ p.goes_by | escape }}" loading="lazy">
+    </picture>
+    <p><a href="/images/20250114_zach_0024_web.jpg">Download the photo</a> (JPEG, 720 by 1080). Photo by Steven Noreyko.</p>
+  </div>
+</section>

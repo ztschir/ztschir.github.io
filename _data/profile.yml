@@ -1,10 +1,11 @@
-# Who the site is about. The page header, footer, contact links, and the
-# structured data that search engines read all come from this file.
+# Who the site is about. The page header, footer, contact links, bio page,
+# llms.txt, and the structured data that search engines read all come from this file.
 
 name: Zachary Tschirhart
 given_name: Zachary
 family_name: Tschirhart
 suffix: PE
+goes_by: Zach Tschirhart
 alternate_names:
   - Zach Tschirhart
   - Zachary S. Tschirhart
@@ -12,6 +13,7 @@ job_title: Vice President of Technology
 employer:
   name: Sustainment
   url: https://www.sustainment.com
+  same_as: https://www.linkedin.com/company/sustainment/
 city: Austin
 region: TX
 country: US
@@ -20,6 +22,33 @@ email: zach@tschirh.art
 pe_license: "139397"
 image: /assets/img/zach-tschirhart-720.jpg
 x_handle: zachtschirhart
+orcid: "0000-0002-2968-6531"
+
+# Short description that tells people with the same name apart.
+tagline: Technology executive and licensed Professional Engineer in Austin, Texas
+
+# Third-person bios, longest last. The speaker bio is the one I send to
+# conferences, word for word.
+bio_line: >-
+  Zach Tschirhart, PE, is Vice President of Technology at Sustainment in
+  Austin, Texas, with more than 15 years in AI, supercomputing, spaceflight
+  software, and biometrics.
+bio:
+  - >-
+    Zach Tschirhart is Vice President of Technology at Sustainment, an AI
+    sourcing and procurement platform for U.S. manufacturers and the defense
+    industrial base. He runs its engineering, data science, infrastructure, QA,
+    and security. Before Sustainment he led the HPE Cray compiler team for
+    Frontier, the first exascale supercomputer. Earlier he led a spacecraft
+    flight software team at Southwest Research Institute, was Director of
+    Research and Development at EyeLock, and did exascale research at AMD.
+  - >-
+    He is a licensed Professional Engineer in Texas and an instrument-rated
+    private pilot. He holds an M.S. in Computational Science, Engineering, and
+    Mathematics and three B.S. degrees, in aerospace engineering, computer
+    science, and mathematics, all from The University of Texas at Austin.
+speaker_bio: >-
+  Zachary Tschirhart is the VP of Technology at Sustainment, an AI-driven sourcing and procurement company in Austin serving U.S. manufacturers and the defense industrial base. With deep expertise in AI and engineering, he has a proven track record of scaling R&D teams across both large enterprises and startups. Zach holds B.S. degrees in Computer Science, Mathematics, and Aerospace Engineering, as well as an M.S. in Computational Science, Engineering, and Mathematics from The University of Texas at Austin. A licensed Professional Engineer, he brings over a decade of expertise in AI and HPC, coupled with more than two decades of experience in software engineering. Currently, Zach leads the strategy and execution of Sustainment's engineering, compliance, and AI initiatives, shaping the organization's future through cutting-edge technology solutions.
 
 # Shown in the footer and listed as the same person for search engines.
 links:
@@ -28,9 +57,11 @@ links:
   - name: GitHub
     url: https://github.com/ztschir
   - name: Google Scholar
-    url: https://scholar.google.com/citations?user=xSH5raQAAAAJ&hl=en
+    url: https://scholar.google.com/citations?user=bd2I6lIAAAAJ&hl=en
+  - name: ORCID
+    url: https://orcid.org/0000-0002-2968-6531
   - name: ResearchGate
-    url: https://www.researchgate.net/profile/Zachary_Tschirhart
+    url: https://www.researchgate.net/profile/Zachary-Tschirhart
   - name: X
     url: https://x.com/zachtschirhart
   - name: Keybase

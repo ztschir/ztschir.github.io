@@ -3,6 +3,7 @@ title: "Considerations in the Deployment of Machine Learning Algorithms on Space
 type: paper
 permalink: /publication/2021-03-06-considerations-in-the-deployment-of-machine-learning-algorithms-on-spaceflight-hardware
 date: 2021-03-06
+last_modified_at: 2026-12-23
 description: >-
   IEEE Aerospace Conference 2021 paper on running deep learning on
   computationally constrained, high-reliability spacecraft hardware.

@@ -6,17 +6,18 @@ description: >-
   Papers, reports, and talks by Zachary Tschirhart on GPU programming models,
   Fortran portability, machine learning on spaceflight hardware, and GPS
   phenotyping.
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-23
 redirect_from:
   - /talks/
   - /publication/2013-12-03-tower-shines-for-supercomputing-win
 ---
+{%- assign scholar = site.data.profile.links | where: "name", "Google Scholar" | first -%}
 {%- assign papers = site.publications | where: "type", "paper" | sort: "date" | reverse -%}
 {%- assign reports = site.publications | where: "type", "report" | sort: "date" | reverse -%}
 <header class="tb">
   <div class="tb-main">
     <h1 class="tb-title">Publications and talks</h1>
-    <p class="tb-sub">Peer-reviewed papers, technical reports, patents, talks, and press coverage. Citation counts are on my <a href="https://scholar.google.com/citations?user=xSH5raQAAAAJ&amp;hl=en">Google Scholar profile</a>.</p>
+    <p class="tb-sub">Peer-reviewed papers, technical reports, patents, talks, and press coverage. Citation counts are on my <a href="{{ scholar.url | escape }}">Google Scholar profile</a>.</p>
   </div>
   <dl class="tb-fields">
     <div><dt>Peer-reviewed papers</dt><dd>{{ papers | size }}</dd></div>

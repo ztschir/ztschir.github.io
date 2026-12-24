@@ -3,6 +3,7 @@ title: "Evaluation of Clustering Techniques for GPS Phenotyping Using Mobile Sen
 type: paper
 permalink: /publication/2020-07-26-evaluation-of-clustering-techniques-for-gps-phenotyping-using-mobile-sensor-data
 date: 2020-07-26
+last_modified_at: 2026-12-23
 description: >-
   PEARC '20 Best Student Paper comparing clustering methods for GPS phenotyping
   with smartphone sensor data, run on TACC's Stampede2 supercomputer.
