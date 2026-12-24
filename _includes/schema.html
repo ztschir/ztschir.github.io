@@ -1,7 +1,8 @@
 {%- comment -%}
   Structured data for search engines (schema.org JSON-LD). The person and the
-  site are described on every page. The home page adds ProfilePage, other pages
-  add breadcrumbs, and publication pages describe the paper or report.
+  site are described on every page. The home and bio pages add ProfilePage, pages
+  other than home add breadcrumbs, and publication pages describe the paper or
+  report.
 {%- endcomment -%}
 {%- assign p = site.data.profile -%}
 {%- assign person_id = site.url | append: "/#person" -%}
@@ -26,8 +27,11 @@
       "familyName": {{ p.family_name | jsonify }},
       "alternateName": {{ p.alternate_names | jsonify }},
       "honorificSuffix": {{ p.suffix | jsonify }},
+      "description": {{ p.bio | join: " " | jsonify }},
+      "disambiguatingDescription": {{ p.tagline | jsonify }},
+      "identifier": { "@type": "PropertyValue", "propertyID": "ORCID", "value": {{ p.orcid | prepend: "https://orcid.org/" | jsonify }} },
       "jobTitle": {{ p.job_title | jsonify }},
-      "worksFor": { "@type": "Organization", "name": {{ p.employer.name | jsonify }}, "url": {{ p.employer.url | jsonify }} },
+      "worksFor": { "@type": "Organization", "name": {{ p.employer.name | jsonify }}, "url": {{ p.employer.url | jsonify }}, "sameAs": {{ p.employer.same_as | jsonify }} },
       "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ p.alumni_of.name | jsonify }}, "url": {{ p.alumni_of.url | jsonify }}, "sameAs": {{ p.alumni_of.same_as | jsonify }} },
       "hasCredential": [
         {%- for c in p.credentials %}
@@ -46,19 +50,20 @@
         {%- endfor %}
       ]
     }
-    {%- if page.url == "/" %},
+    {%- if page.url == "/" or page.profile_page %},
     {
       "@type": "ProfilePage",
-      "@id": {{ "/#profilepage" | absolute_url | jsonify }},
-      "url": {{ "/" | absolute_url | jsonify }},
-      "name": {{ page.seo_title | default: site.title | jsonify }},
+      "@id": {{ page.url | absolute_url | append: "#profilepage" | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "name": {{ page.seo_title | default: page.title | jsonify }},
       "inLanguage": "en-US",
       "isPartOf": { "@id": {{ site_id | jsonify }} },
       "about": { "@id": {{ person_id | jsonify }} },
       "mainEntity": { "@id": {{ person_id | jsonify }} },
-      "dateModified": {{ site.time | date_to_xmlschema | jsonify }}
+      "dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }}
     }
-    {%- else %},
+    {%- endif %}
+    {%- unless page.url == "/" %},
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -71,7 +76,7 @@
         {%- endif %}
       ]
     }
-    {%- endif %}
+    {%- endunless %}
     {%- if page.collection == "publications" %},
     {
       "@type": {% if page.type == "paper" %}"ScholarlyArticle"{% else %}"Report"{% endif %},

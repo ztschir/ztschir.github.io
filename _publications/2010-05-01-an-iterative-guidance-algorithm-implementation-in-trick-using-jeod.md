@@ -3,6 +3,7 @@ title: "Iterative Targeting Algorithm in the Monte Carlo Framework"
 type: report
 permalink: /publication/2010-05-01-an-iterative-guidance-algorithm-implementation-in-trick-using-jeod
 date: 2010-05-01
+last_modified_at: 2026-12-23
 description: >-
   UT Austin and NASA JSC report on an iterative spacecraft targeting algorithm
   built in NASA's Trick simulation framework.

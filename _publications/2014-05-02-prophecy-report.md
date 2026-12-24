@@ -3,6 +3,7 @@ title: "PROPHECY: Precise Operations for High Efficiency Communication Systems"
 type: report
 permalink: /publication/2014-05-02-prophecy-report
 date: 2014-05-02
+last_modified_at: 2026-12-23
 description: >-
   UT Austin senior design proposal for PROPHECY, a CubeSat mission to
   demonstrate free-space laser communication with precise attitude control.

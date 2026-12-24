@@ -1,0 +1,22 @@
+# Runs after GitHub Pages finishes deploying and tells Bing and the other
+# IndexNow search engines which pages changed, so they read the new version
+# instead of keeping an old copy. Google doesn't use IndexNow. It reads the
+# dates in the sitemap.
+name: Notify search engines
+
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 .github/notify_indexnow.py

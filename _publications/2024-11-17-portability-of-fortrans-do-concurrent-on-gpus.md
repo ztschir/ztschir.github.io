@@ -3,6 +3,7 @@ title: "Portability of Fortran's do concurrent on GPUs"
 type: paper
 permalink: /publication/2024-11-17-portability-of-fortrans-do-concurrent-on-gpus
 date: 2024-11-17
+last_modified_at: 2026-12-23
 description: >-
   SC24 workshop paper on the portability of Fortran's do concurrent loops across
   GPU vendors, tested with the HipFT solar surface flux code.
