@@ -93,6 +93,11 @@ experience:
         Co-authored an SC24 workshop paper on GPU portability of Fortran's do
         concurrent.
       - >-
+        Led HPE's volunteer mentor team for the Winter Classic student cluster
+        competition from 2022 to 2024. We gave student teams from HBCUs and
+        Hispanic-serving institutions remote access to an HPE Cray cluster and
+        trained them to run and tune HPL and HPCG.
+      - >-
         Served on the SC Applications, HPCTESTS, and WACCPD program committees,
         chaired an SC24 papers session, and took part in the High Performance
         Software Foundation Technical Advisory Council.
@@ -255,7 +260,9 @@ patents:
 
 service:
   - Session chair, SC24 Papers
-  - SC conference committees for the Student Cluster Competition, Applications, Panels, and Birds of a Feather, 2022 to 2026
+  - Student Cluster Competition committee, SC22 and SC24, including liaison to student teams, and SCC Connect at SC26
+  - Mentor team lead for HPE, Winter Classic Invitational Student Cluster Competition, 2022 to 2024
+  - SC conference committees for Applications, Panels, and Birds of a Feather, 2024 to 2026
   - Session leader, SC Birds of a Feather on the OpenMP API 6.0 and on Modern Fortran, 2022 to 2024
   - Invited talk and panelist, HPC system testing, 2022 to 2024
   - Program committees for WACCPD and HPCTESTS, and evaluator for the CGO Student Research Competition, 2023 to 2026
