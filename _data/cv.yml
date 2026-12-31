@@ -38,10 +38,25 @@ experience:
         environment, and a FedRAMP 20x Marketplace listing for the government
         platform.
       - >-
+        Work with sales on commercial deals: answer customers' security
+        questionnaires, review their contracts for security and data-use terms,
+        and plan the ERP integrations with their IT teams.
+      - >-
         Moved production onto Kubernetes and built AI agent services for
         procurement, quote comparison, and design-for-manufacturability review.
         A model layer switches AI vendors by configuration to meet government
         rules, and one codebase serves both commercial and government clouds.
+      - >-
+        Shipped bill-of-materials and quoting modules, a public API, ERP
+        integrations, and a supplier iOS app in 2026. One customer went live
+        less than eight weeks after signing, with a two-way ERP sync.
+      - >-
+        Built a document import that sorts a customer's contracts, NDAs, and
+        price lists and matches each file to a supplier. It started with one
+        customer's files and became a product feature in 2026.
+      - >-
+        Set up the company knowledge base that AI assistants read. Sales used
+        it to draft most of a customer's RFP answers.
       - Cut AWS spend by over 50%.
       - >-
         Delivered the company's government platform to DLA users and moved it
