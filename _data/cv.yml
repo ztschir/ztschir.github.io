@@ -73,22 +73,40 @@ experience:
       - title: Software Engineering Manager
         dates: November 2021 to February 2023
     summary: >-
-      Ran the Cray Programming Environment group, mainly the Cray Compiler
-      Environment team, for supercomputers including Frontier.
+      Ran the group behind the compilers, math libraries, and user environment
+      on HPE Cray supercomputers, including El Capitan and Frontier.
     intro: >-
-      Managed the HPE Cray Programming Environment group, mainly the Cray
-      Compiler Environment team: the Fortran front end and runtime, compiler
-      modules, and CI/CD for systems including Frontier, the first exascale
-      supercomputer.
+      Ran the group behind the compilers, math libraries, and user environment
+      on HPE Cray supercomputers, including El Capitan and Frontier, first and
+      second on the November 2024 TOP500 list. The group was close to 85 people
+      at its largest. Its main team was the Cray Compiler Environment.
     points:
       - >-
+        Contributed to three winning supercomputer bids: Discovery at Oak Ridge
+        National Laboratory, Mission at Los Alamos National Laboratory, and Blue
+        Lion at the Leibniz Supercomputing Centre in Germany.
+      - >-
+        Cut regression bugs from more than 10,000 to about 100, and weekly
+        meetings from more than 30 hours to 8.
+      - >-
+        Released the Cray Programming Environment as a container for the first
+        time, launched its public documentation site, and set up a package
+        repository that gave customers early versions.
+      - >-
+        Resolved software problems that were holding up customer acceptance of
+        large systems and the payments that depended on it.
+      - >-
         Delivered new Fortran standards and OpenMP and OpenACC offload across
-        CPU and GPU architectures.
+        CPU and GPU architectures, and represented HPE on the U.S. Fortran
+        standards committee.
       - >-
         Moved the teams from a research culture to production, customer-focused
         delivery, with package-based continuous deployment, testing dashboards,
         LLM-built documentation, and an internal wiki. The HPC/AI business unit
         later adopted these practices.
+      - >-
+        Organized HPE's compiler work with Classiq on a quantum programming
+        demo, shown at ISC 2023.
       - >-
         Co-authored an SC24 workshop paper on GPU portability of Fortran's do
         concurrent.
@@ -96,11 +114,30 @@ experience:
         Led HPE's volunteer mentor team for the Winter Classic student cluster
         competition from 2022 to 2024. We gave student teams from HBCUs and
         Hispanic-serving institutions remote access to an HPE Cray cluster and
-        trained them to run and tune HPL and HPCG.
+        trained them to run and tune HPL and HPCG. I coordinated all of it and
+        sat in on the judging.
       - >-
         Served on the SC Applications, HPCTESTS, and WACCPD program committees,
-        chaired an SC24 papers session, and took part in the High Performance
-        Software Foundation Technical Advisory Council.
+        chaired an SC24 papers session, and held HPE's voting seat on the
+        Technical Advisory Council of the High Performance Software Foundation.
+
+  - org: Busco Engineering, PC
+    short: Busco Engineering
+    place: Austin, Texas
+    years: 2020 to 2026
+    roles:
+      - title: President
+        dates: November 2020 to March 2026
+    summary: >-
+      Ran my own professional engineering firm for computer vision, AI, and
+      machine learning work.
+    intro: >-
+      Ran my own professional engineering firm for computer vision, AI, and
+      machine learning work.
+    points:
+      - >-
+        Wrote a new pupil finder for an iris recognition product, which made it
+        faster and more accurate.
 
   - org: Southwest Research Institute
     short: Southwest Research Institute
@@ -139,8 +176,13 @@ experience:
       their schedules.
     points:
       - Led the technical team that won a multi-year, multimillion-dollar customer contract.
+      - >-
+        Led the rebuild of the iris recognition software, with unit tests and
+        continuous integration.
       - Built simulation software that predicted hardware performance and yields.
-      - Ran third-party testing and certification.
+      - >-
+        Ran third-party testing and certification, and wrote documentation for
+        iBeta certification testing.
 
   - org: AMD Research
     short: AMD Research
@@ -258,12 +300,20 @@ patents:
     role: Co-inventor, patent pending
     year: 2025
 
+# Inventions without a patent. They follow the patents on the CV and
+# publications pages, and the "Patents pending" count leaves them out.
+inventions:
+  - title: GRID software suite for GPS receivers
+    role: Co-inventor, UT Austin Radionavigation Laboratory, licensed to Cornell University
+    year: 2010
+
 service:
+  - HPE's voting representative on the Technical Advisory Council of the High Performance Software Foundation, 2024 to 2025
+  - HPE representative on the U.S. Fortran standards committee (INCITS/Fortran, J3), 2021 to 2024
   - Session chair, SC24 Papers
   - Student Cluster Competition committee, SC22 and SC24, including liaison to student teams, and SCC Connect at SC26
-  - Mentor team lead for HPE, Winter Classic Invitational Student Cluster Competition, 2022 to 2024
+  - Mentor team lead and coordinator for HPE, Winter Classic Invitational Student Cluster Competition, 2022 to 2024, including its judging interviews
   - SC conference committees for Applications, Panels, and Birds of a Feather, 2024 to 2026
-  - Session leader, SC Birds of a Feather on the OpenMP API 6.0 and on Modern Fortran, 2022 to 2024
+  - Session leader, SC Birds of a Feather on the OpenMP API 6.0, Modern Fortran, and the High Performance Software Foundation, 2022 to 2024
   - Invited talk and panelist, HPC system testing, 2022 to 2024
   - Program committees for WACCPD and HPCTESTS, and evaluator for the CGO Student Research Competition, 2023 to 2026
-  - Participant, High Performance Software Foundation Technical Advisory Council, 2024

@@ -12,14 +12,37 @@ talks:
     place: Austin, Texas
     year: 2026
     url: https://www.meetup.com/svandroid/events/317382194/
-  - title: OpenMP API 6.0 and Modern Fortran Birds of a Feather sessions
+  - title: High Performance Software Foundation Birds of a Feather session
     role: Session leader
-    event: SC Conference
+    event: SC24
+    place: Atlanta, Georgia
+    year: 2024
+    url: https://hpsf.io/blog/2024/hpsf-at-sc24/
+  - title: OpenACC Birds of a Feather session
+    role: Speaker for HPE
+    event: SC24
+    place: Atlanta, Georgia
+    year: 2024
+  - title: Applications, Libraries, and Tools in Modern Fortran
+    role: Session leader
+    event: SC24 Birds of a Feather
+    place: Atlanta, Georgia
+    year: 2024
+  - title: OpenMP Birds of a Feather sessions
+    role: Speaker for HPE
+    event: SC22, SC23 (session leader), and SC24
     year: 2022 to 2024
+    url: https://sc23.supercomputing.org/proceedings/bof/bof_pages/bof238.html
   - title: HPC system testing
     role: Invited talk and panelist
     event: SC Conference
     year: 2022 to 2024
+  - title: Iris Recognition Performance versus Camera Specifications
+    role: Talk with J. M. Rozmus
+    event: NIST Iris Experts Group annual meeting
+    place: Gaithersburg, Maryland
+    year: 2019
+    url: https://www.nist.gov/system/files/documents/2021/06/07/ieg_agenda-final_6-27-19.pdf
 
 press:
   - title: CSEM Graduate Wins Best Student Paper at PEARC 2020
