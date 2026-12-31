@@ -6,7 +6,7 @@ description: >-
   CV for Zachary Tschirhart, PE: technology leadership at Sustainment and HPE,
   flight software at Southwest Research Institute, R&D at EyeLock and AMD, and
   three UT Austin degrees.
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 redirect_from:
   - /resume
   - /resume/
@@ -116,7 +116,7 @@ redirect_from:
 </section>
 
 <section class="sec" aria-labelledby="patents">
-  <h2 id="patents">Patents</h2>
+  <h2 id="patents">Patents and inventions</h2>
   <div class="sec-body">
     <ol class="rows">
       {%- for pt in cv.patents %}
@@ -125,6 +125,15 @@ redirect_from:
         <div class="what">
           <h3>{{ pt.title | escape }}</h3>
           <p class="org">{{ pt.role | escape }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+      {%- for inv in cv.inventions %}
+      <li>
+        <p class="when">{{ inv.year | escape }}</p>
+        <div class="what">
+          <h3>{{ inv.title | escape }}</h3>
+          <p class="org">{{ inv.role | escape }}</p>
         </div>
       </li>
       {%- endfor %}
